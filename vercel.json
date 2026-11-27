@@ -4,6 +4,26 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/wod-timer",
+      "destination": "/wod-timer.html"
+    },
+    {
+      "source": "/amrap-timer",
+      "destination": "/amrap-timer.html"
+    },
+    {
+      "source": "/emom-timer",
+      "destination": "/emom-timer.html"
+    },
+    {
+      "source": "/hiit-timer",
+      "destination": "/hiit-timer.html"
+    },
+    {
+      "source": "/metcon-timer",
+      "destination": "/metcon-timer.html"
+    },
+    {
       "source": "/r/:code",
       "destination": "/api/r?code=:code"
     },
