@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "benchmarks"
 BASE = "https://thruster.cloud"
 APP = "https://apps.apple.com/app/id6802562452"
+PLAY = "https://play.google.com/store/apps/details?id=com.thruster.app"
 
 NAV = """    <nav>
       <a href="/timer">Free timer</a>
@@ -586,7 +587,7 @@ def build_page(b: dict) -> str:
       <p>{esc(b['intro'])}</p>
       <div class="cta-row" style="margin-top:24px">
         <a class="cta" href="{b['timer']}">{esc(b['timer_label'])}</a>
-        <a class="cta secondary" href="{APP}">Get the app</a>
+        <a class="cta secondary" href="/#pricing">Get the app</a>
       </div>
     </div>
   </section>
@@ -653,13 +654,14 @@ def build_page(b: dict) -> str:
       <h2>Start the clock</h2>
       <p class="sub">
         The free browser timer runs {esc(b['name'])} with the right format and a split
-        button. The iPhone app adds the logbook, so next time you have something to beat.
+        button. The app adds the logbook, so next time you have something to beat.
       </p>
       <div class="cta-row">
         <a class="cta" href="{b['timer']}">{esc(b['timer_label'])}</a>
-        <a class="cta secondary" href="{APP}">Download on the App Store</a>
+        <a class="cta secondary" href="{APP}">App Store</a>
+        <a class="cta secondary" href="{PLAY}">Google Play</a>
       </div>
-      <p class="note">Free timer, logbook and goals · iPhone and Apple Watch</p>
+      <p class="note">Free timer, logbook and goals · iPhone, Apple Watch and Android</p>
     </div>
   </section>
 
@@ -835,7 +837,8 @@ def build_hub() -> str:
       <p class="sub">The browser timer is free and needs no account. The app keeps the result.</p>
       <div class="cta-row">
         <a class="cta" href="/timer">Open the free timer</a>
-        <a class="cta secondary" href="{APP}">Download on the App Store</a>
+        <a class="cta secondary" href="{APP}">App Store</a>
+        <a class="cta secondary" href="{PLAY}">Google Play</a>
       </div>
     </div>
   </section>
