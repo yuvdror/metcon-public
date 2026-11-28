@@ -4,6 +4,18 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/timer",
+      "destination": "/timer.html"
+    },
+    {
+      "source": "/benchmarks",
+      "destination": "/benchmarks.html"
+    },
+    {
+      "source": "/benchmarks/:slug",
+      "destination": "/benchmarks/:slug.html"
+    },
+    {
       "source": "/wod-timer",
       "destination": "/wod-timer.html"
     },

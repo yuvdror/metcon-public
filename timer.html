@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free WOD Timer — AMRAP, EMOM, For Time &amp; Tabata | Thruster</title>
+<meta name="description" content="A free browser WOD timer for AMRAP, EMOM, For Time, Tabata and custom intervals. No sign-up. Audio cues, round counter and a clock that does not drift.">
+<link rel="canonical" href="https://thruster.cloud/timer">
+<meta name="apple-itunes-app" content="app-id=6802562452">
+<meta property="og:title" content="Free WOD Timer — AMRAP, EMOM, For Time &amp; Tabata">
+<meta property="og:description" content="Run a WOD timer in your browser right now. AMRAP, EMOM, For Time, Tabata and custom intervals, with cues and a round counter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thruster.cloud/timer">
+<meta property="og:image" content="https://thruster.cloud/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/timer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Thruster WOD Timer",
+      "url": "https://thruster.cloud/timer",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "A free browser timer for AMRAP, EMOM, For Time, Tabata and custom intervals, with audio cues, a round counter and a drift-proof clock."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this WOD timer free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The browser timer is free and needs no account. The iPhone app's timer, logbook and goals are free too." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the timer keep time if I switch apps?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The clock is derived from the time, not from counting ticks, so when you come back to the tab it shows the correct remaining time. Audio cues only play while the tab is open, so keep it in front of you during the workout." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I share a timer with someone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Copy link saves the format and settings in the URL, so the same AMRAP, EMOM or interval timer opens for whoever you send it to." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which workout formats does it support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For Time, AMRAP, EMOM, Tabata and custom work/rest intervals, with a prepare countdown and a round counter." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the same timer as the Thruster app?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It uses the same timing model: the clock reads the time instead of counting ticks, so it does not drift. The iPhone app adds the Apple Watch app, the logbook, benchmarks and the AI coach." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="/">THRUSTER</a>
+    <nav>
+      <a href="/timer" aria-current="page">Free timer</a>
+      <a href="/wod-timer">WOD timer</a>
+      <a href="/amrap-timer">AMRAP</a>
+      <a href="/emom-timer">EMOM</a>
+      <a href="/hiit-timer">HIIT</a>
+      <a href="/metcon-timer">MetCon</a>
+      <a href="/benchmarks">Benchmarks</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="timer-hero">
+    <div class="wrap">
+      <p class="kicker">Free · no sign-up · nothing sent anywhere</p>
+      <h1>The WOD timer that doesn't drift.</h1>
+      <p>
+        AMRAP, EMOM, For Time, Tabata and custom intervals — in your browser, right now.
+        Cues you can hear, a round counter, and a clock that reads the time instead of
+        counting ticks.
+      </p>
+    </div>
+  </section>
+
+  <section style="border-top:0;padding-top:0">
+    <div class="wrap">
+      <div class="timer-app" id="timerApp">
+        <div class="t-tabs" role="tablist" aria-label="Timer format">
+          <button class="t-tab" type="button" role="tab" data-format="fortime" aria-selected="true">For Time</button>
+          <button class="t-tab" type="button" role="tab" data-format="amrap" aria-selected="false">AMRAP</button>
+          <button class="t-tab" type="button" role="tab" data-format="emom" aria-selected="false">EMOM</button>
+          <button class="t-tab" type="button" role="tab" data-format="tabata" aria-selected="false">Tabata</button>
+          <button class="t-tab" type="button" role="tab" data-format="custom" aria-selected="false">Custom</button>
+        </div>
+
+        <div class="t-config">
+          <div class="t-field" data-formats="fortime">
+            <label for="capMin">Time cap (min, 0 = open)</label>
+            <input id="capMin" type="number" inputmode="numeric" min="0" max="180" step="1" value="0">
+          </div>
+          <div class="t-field" data-formats="amrap">
+            <label for="amrapMin">AMRAP length (min)</label>
+            <input id="amrapMin" type="number" inputmode="numeric" min="1" max="60" step="1" value="12">
+          </div>
+          <div class="t-field" data-formats="emom">
+            <label for="emomInterval">Interval (sec)</label>
+            <input id="emomInterval" type="number" inputmode="numeric" min="10" max="600" step="5" value="60">
+          </div>
+          <div class="t-field" data-formats="emom">
+            <label for="emomRounds">Rounds</label>
+            <input id="emomRounds" type="number" inputmode="numeric" min="1" max="60" step="1" value="10">
+          </div>
+          <div class="t-field" data-formats="custom">
+            <label for="customWork">Work (sec)</label>
+            <input id="customWork" type="number" inputmode="numeric" min="5" max="600" step="5" value="40">
+          </div>
+          <div class="t-field" data-formats="custom">
+            <label for="customRest">Rest (sec)</label>
+            <input id="customRest" type="number" inputmode="numeric" min="0" max="600" step="5" value="20">
+          </div>
+          <div class="t-field" data-formats="custom">
+            <label for="customRounds">Rounds</label>
+            <input id="customRounds" type="number" inputmode="numeric" min="1" max="60" step="1" value="10">
+          </div>
+          <div class="t-field" data-formats="custom">
+            <label for="customPrepare">Prepare (sec)</label>
+            <input id="customPrepare" type="number" inputmode="numeric" min="0" max="60" step="5" value="10">
+          </div>
+          <div class="t-summary" data-formats="tabata">20s work · 10s rest · 8 rounds · 4:00</div>
+        </div>
+
+        <div class="t-display">
+          <div class="t-phase" id="tPhase">Ready</div>
+          <div class="t-clock" id="tClock" aria-live="off">0:00</div>
+          <div class="t-sub"><span id="tSub">For time · no cap</span><span id="tRound"></span></div>
+          <div class="t-progress" aria-hidden="true"><i id="tBar"></i></div>
+        </div>
+
+        <div class="t-actions">
+          <button class="t-btn primary" type="button" id="tStart">Start</button>
+          <button class="t-btn" type="button" id="tPause" hidden>Pause</button>
+          <button class="t-btn" type="button" id="tReset">Reset</button>
+          <button class="t-btn" type="button" id="tSplit" hidden>Round +1</button>
+          <button class="t-btn" type="button" id="tSound" aria-pressed="true">Sound on</button>
+          <button class="t-btn" type="button" id="tVoice" aria-pressed="false">Voice off</button>
+          <button class="t-btn" type="button" id="tShare">Copy link</button>
+        </div>
+
+        <div class="t-result" id="tResult" hidden>
+          <h2>Session complete</h2>
+          <p id="tResultText"></p>
+          <ol id="tSplitList" hidden></ol>
+          <div class="t-actions">
+            <button class="t-btn primary" type="button" id="tAgain">Again</button>
+          </div>
+        </div>
+
+        <p class="t-hint" id="tHint">Space starts and pauses · R resets · S splits. Keep the tab open for the cues.</p>
+      </div>
+      <p class="timer-note">
+        The clock runs entirely in this tab. Nothing is uploaded and no account is created.
+        On iPhone and Apple Watch, the Thruster app adds the logbook, benchmarks and AI coach.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Why a browser timer at all?</h2>
+      <p class="sub">
+        Because the alternative is a stopwatch app full of ads, or counting in your head
+        while you are supposed to be working. This page opens, the clock is there, and it
+        is the same timing model as the app.
+      </p>
+      <div class="features">
+        <div class="feature">
+          <h4>It does not drift</h4>
+          <p>
+            A timer that adds a second every time a tick fires accumulates error. This one
+            derives the remaining time from the clock, so a dropped frame cannot turn a
+            12-minute AMRAP into 12:30.
+          </p>
+        </div>
+        <div class="feature">
+          <h4>Cues over the room</h4>
+          <p>
+            Three beeps for the last three seconds, a different tone at every work and rest
+            change, and a finish you can hear with a barbell in your hands. Voice is one tap
+            away if you want it.
+          </p>
+        </div>
+        <div class="feature">
+          <h4>Settings in the link</h4>
+          <p>
+            Copy link saves the format, the cap, the rounds and the intervals in the URL.
+            Send it to a training partner and they open the same timer, not a blank page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Every format, one clock</h2>
+      <p class="sub">Pick the format above, or read how to pace and set up each one.</p>
+      <div class="features">
+        <div class="feature">
+          <h4><a href="/wod-timer">WOD timer</a></h4>
+          <p>For Time, AMRAP, EMOM, Tabata and custom intervals — and why drift changes the score.</p>
+        </div>
+        <div class="feature">
+          <h4><a href="/amrap-timer">AMRAP timer</a></h4>
+          <p>Fixed time, as many rounds as possible: pacing, scoring and the mistakes that cost rounds.</p>
+        </div>
+        <div class="feature">
+          <h4><a href="/emom-timer">EMOM timer</a></h4>
+          <p>Every minute on the minute, E2MOM and MRDT — with the rest built into the interval.</p>
+        </div>
+        <div class="feature">
+          <h4><a href="/hiit-timer">HIIT timer</a></h4>
+          <p>Custom work and rest, Tabata and circuits for conditioning days.</p>
+        </div>
+        <div class="feature">
+          <h4><a href="/metcon-timer">MetCon timer</a></h4>
+          <p>Mixed-modal conditioning, timed — and a coach that writes the session from your logbook.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Benchmark workouts</h2>
+      <p class="sub">
+        Standards, typical times and a pacing plan for the benchmarks people actually
+        compare — then start the right timer with one tap.
+      </p>
+      <div class="features">
+        <div class="feature">
+          <h4><a href="/benchmarks/fran">Fran</a></h4>
+          <p>21-15-9 thrusters and pull-ups. The three-minute workout that is never three minutes.</p>
+        </div>
+        <div class="feature">
+          <h4><a href="/benchmarks/cindy">Cindy</a></h4>
+          <p>20 minutes of 5 pull-ups, 10 push-ups, 15 squats. Rounds plus reps.</p>
+        </div>
+        <div class="feature">
+          <h4><a href="/benchmarks/murph">Murph</a></h4>
+          <p>A mile, 100/200/300, a mile. Partition it, pace it, survive it.</p>
+        </div>
+        <div class="feature">
+          <h4><a href="/benchmarks/grace">Grace</a></h4>
+          <p>30 clean and jerks for time. Heavy enough to respect, short enough to sprint.</p>
+        </div>
+        <div class="feature">
+          <h4><a href="/benchmarks/helen">Helen</a></h4>
+          <p>Three rounds of a 400 m run, 21 swings and 12 pull-ups.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Free timer questions</h2>
+      <div class="faq">
+        <h2>Is this WOD timer free?</h2>
+        <p class="answer">Yes. The browser timer is free and needs no account. The iPhone app's timer, logbook and goals are free too.</p>
+        <h2>Does the timer keep time if I switch apps?</h2>
+        <p class="answer">The clock is derived from the time, not from counting ticks, so when you come back to the tab it shows the correct remaining time. Audio cues only play while the tab is open, so keep it in front of you during the workout.</p>
+        <h2>Can I share a timer with someone?</h2>
+        <p class="answer">Yes. Copy link saves the format and settings in the URL, so the same AMRAP, EMOM or interval timer opens for whoever you send it to.</p>
+        <h2>Which workout formats does it support?</h2>
+        <p class="answer">For Time, AMRAP, EMOM, Tabata and custom work/rest intervals, with a prepare countdown and a round counter.</p>
+        <h2>Is this the same timer as the Thruster app?</h2>
+        <p class="answer">It uses the same timing model: the clock reads the time instead of counting ticks, so it does not drift. The iPhone app adds the Apple Watch app, the logbook, benchmarks and the AI coach.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Take the same clock to the gym</h2>
+      <p class="sub">
+        Thruster for iPhone and Apple Watch keeps the timer, the logbook and your goals in
+        one place — and the AI coach writes the session from what you have actually done.
+      </p>
+      <div class="cta-row">
+        <a class="cta" href="https://apps.apple.com/app/id6802562452">Download on the App Store</a>
+        <a class="cta secondary" href="/wod-timer">See every timer format</a>
+      </div>
+      <p class="note">Free timer, logbook and goals · iPhone and Apple Watch · 7 days of Pro free</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/timer">Free timer</a>
+    <a href="/wod-timer">WOD timer</a>
+    <a href="/amrap-timer">AMRAP timer</a>
+    <a href="/emom-timer">EMOM timer</a>
+    <a href="/hiit-timer">HIIT timer</a>
+    <a href="/metcon-timer">MetCon timer</a>
+    <a href="/benchmarks">Benchmarks</a>
+    <a href="/faq">FAQ</a>
+    <a href="/privacy">Privacy policy</a>
+    <a href="/terms">Terms of use</a>
+    <a href="/support">Support</a>
+    <a href="mailto:info@thruster.cloud">Contact</a>
+    <p class="disclaimer">
+      Thruster is not affiliated with or endorsed by CrossFit, LLC. Benchmark workout
+      names are used descriptively.<br>
+      Training is exercise. The workouts and training-load figures in this app are
+      not medical advice — talk to a doctor before starting a new programme, and
+      scale to what you can actually do today.
+    </p>
+  </div>
+</footer>
+
+<script src="/timer.js"></script>
+</body>
+</html>

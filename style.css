@@ -33,6 +33,14 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
 nav a:hover { color: var(--text); }
 
+/* Eight nav links do not fit beside the logo on a phone. Let them wrap under
+   it rather than forcing the whole page wider than the viewport. */
+@media (max-width: 860px) {
+  header .wrap { flex-wrap: wrap; }
+  header nav { width: 100%; display: flex; flex-wrap: wrap; gap: 2px 0; }
+  header nav a { margin-left: 0; margin-right: 18px; font-size: 14px; }
+}
+
 .hero { padding: 56px 0 72px; }
 .hero h1 {
   font-size: clamp(38px, 7vw, 66px);
@@ -48,6 +56,18 @@ nav a:hover { color: var(--text); }
 .cta.secondary { background: var(--surface-2); color: var(--text); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .note { color: var(--muted); font-size: 14px; margin-top: 18px; }
+
+.timer-hero { padding: 48px 0 28px; border-top: 0; }
+.timer-hero h1 { margin: 0 0 10px; font-size: clamp(34px, 6vw, 56px); letter-spacing: -1.5px; }
+.timer-hero p { color: var(--muted); max-width: 62ch; margin: 0; font-size: 18px; }
+.kicker {
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
 
 .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; padding: 8px 0 64px; }
 .pillar { background: var(--surface); border: 1px solid var(--outline); border-radius: 20px; padding: 24px; }

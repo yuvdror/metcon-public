@@ -1,0 +1,204 @@
+/* The free browser timer. Scoped under .timer-app because style.css has a global
+   button rule for the account forms, and a timer is not a form. */
+
+.timer-app {
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(214, 255, 62, 0.10), transparent 55%),
+    var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 28px;
+  padding: clamp(18px, 3vw, 34px);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.timer-app * { box-sizing: border-box; }
+
+.t-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.t-tabs::-webkit-scrollbar { display: none; }
+
+.t-tab {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--outline);
+  background: var(--surface-2);
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.t-tab[aria-selected="true"] {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+.t-config {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin: 20px 0 8px;
+  min-height: 58px;
+  align-items: flex-end;
+}
+.t-field { display: flex; flex-direction: column; gap: 6px; }
+.t-field[hidden] { display: none; }
+.t-field label { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+.t-field input {
+  width: 96px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--outline);
+  background: var(--ink);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+}
+.t-field input:disabled { opacity: 0.45; }
+.t-summary { color: var(--muted); font-size: 14px; padding: 12px 0; }
+
+.t-display {
+  text-align: center;
+  padding: clamp(18px, 4vw, 38px) 0 clamp(10px, 2vw, 18px);
+}
+.t-phase {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  text-transform: uppercase;
+  min-height: 18px;
+}
+.t-phase.work { color: var(--lime); }
+.t-phase.rest { color: var(--orange); }
+.t-phase.done { color: var(--cyan); }
+
+.t-clock {
+  font-size: clamp(64px, 17vw, 148px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  margin: 8px 0 10px;
+  color: var(--text);
+}
+.t-clock.work { color: var(--lime); }
+.t-clock.rest { color: var(--orange); }
+.t-clock.done { color: var(--cyan); }
+
+.t-sub {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  min-height: 20px;
+}
+
+.t-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin: 22px 0 4px;
+}
+.t-progress i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--lime), var(--orange));
+  transition: width 120ms linear;
+}
+
+.t-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 22px;
+}
+.timer-app .t-btn {
+  width: auto;
+  padding: 14px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--outline);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.timer-app .t-btn.primary {
+  background: linear-gradient(100deg, var(--lime), var(--orange));
+  border: 0;
+  color: var(--ink);
+  min-width: 150px;
+}
+.timer-app .t-btn[hidden] { display: none; }
+.timer-app .t-btn[aria-pressed="false"] { color: var(--muted); }
+.timer-app .t-btn:disabled { opacity: 0.4; cursor: default; }
+
+.t-hint {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  margin: 16px 0 0;
+  min-height: 18px;
+}
+
+.t-result {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--outline);
+  border-radius: 18px;
+  background: var(--ink);
+}
+.t-result[hidden] { display: none; }
+.t-result h2 { margin: 0 0 6px; font-size: 20px; }
+.t-result p { margin: 0; color: var(--muted); font-size: 15px; }
+.t-result ol {
+  margin: 14px 0 0;
+  padding-left: 22px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  columns: 2;
+  column-gap: 28px;
+  font-size: 14px;
+}
+.t-result li { margin-bottom: 4px; }
+
+
+.timer-note {
+  max-width: 760px;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .t-field input { width: 82px; }
+  .timer-app .t-btn { flex: 1 1 calc(50% - 10px); padding: 13px 12px; }
+  .timer-app .t-btn.primary { flex-basis: 100%; }
+  .t-result ol { columns: 1; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .timer-app { max-width: none; }
+  .t-clock { font-size: min(22vh, 120px); }
+  .t-display { padding: 6px 0; }
+}
